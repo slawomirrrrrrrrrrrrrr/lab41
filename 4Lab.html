@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 6</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+            color: black;
+            text-align: center;
+        }
+
+        .dark {
+            background-color: #222;
+            color: white;
+        }
+
+        img {
+            width: 100px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        #preview {
+            width: 400px;
+            height: 300px;
+            margin: 20px auto;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #preview img {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Галерея зображень</h2>
+
+<div>
+    <img src="https://ireland.apollo.olxcdn.com/v1/files/e2b79c66rt2t3-UA/image" onclick="previewImage(this)">
+    <img src="https://img.freepik.com/free-psd/pair-elegant-silver-forks-ready-dinner_191095-81872.jpg?semt=ais_hybrid&w=740&q=80" onclick="previewImage(this)">
+    <img src="https://shokeru.com.ua/image/catalog/1201/%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%88%D0%BE%D0%BA%D0%B5%D1%80-%D0%BE%D1%82-%D1%81%D0%BE%D0%B1%D0%B0%D0%BA.jpg" onclick="previewImage(this)">
+</div>
+
+<div id="preview">
+    <span>Оберіть зображення</span>
+</div>
+
+<button onclick="toggleTheme()" id="themeBtn">Змінити на темну тему</button>
+
+<script>
+    function previewImage(img) {
+        let preview = document.getElementById("preview");
+        preview.innerHTML = "<img src='" + img.src + "'>";
+    }
+
+    function toggleTheme() {
+        let body = document.body;
+        let btn = document.getElementById("themeBtn");
+
+        body.classList.toggle("dark");
+
+        if (body.classList.contains("dark")) {
+            btn.textContent = "Змінити на світлу тему";
+        } else {
+            btn.textContent = "Змінити на темну тему";
+        }
+    }
+</script>
+
+</body>
+</html>
